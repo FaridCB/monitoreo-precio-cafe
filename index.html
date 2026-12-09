@@ -1766,7 +1766,7 @@
       const { data, error } = await db
         .from('ventas_cafe')
         .select('*')
-        .order('creado_en', { ascending: false });
+       .order('created_at', { ascending: false });
 
       if (error) {
         console.error('Error al cargar:', error.message);
