@@ -1740,5 +1740,42 @@
       initializeMarketData();
     });
   </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = 'https://ofzdzuytefyahqkxcsov.supabase.co';
+    const supabaseKey = 'sb_publishable_C9MEYF7UdAEJyRNn3QITEA_lA0ZVodp';
+    const db = supabase.createClient(supabaseUrl, supabaseKey);
+
+    async function guardarVenta(nombreFinca, cantidadArrobas, precioCarga) {
+      const { data, error } = await db
+        .from('ventas_cafe')
+        .insert([
+          { finca: nombreFinca, arrobas: cantidadArrobas, precio_carga: precioCarga }
+        ]);
+
+      if (error) {
+        console.error('Error al guardar:', error.message);
+        alert('No se pudo guardar: ' + error.message);
+      } else {
+        alert('¡Venta guardada en la nube con éxito!');
+        cargarVentas();
+      }
+    }
+
+    async function cargarVentas() {
+      const { data, error } = await db
+        .from('ventas_cafe')
+        .select('*')
+        .order('creado_en', { ascending: false });
+
+      if (error) {
+        console.error('Error al cargar:', error.message);
+      } else {
+        console.log('Registros cargados desde Supabase:', data);
+      }
+    }
+
+    cargarVentas();
+  </script>
 </body>
 </html>
